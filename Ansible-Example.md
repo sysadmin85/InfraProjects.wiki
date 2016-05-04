@@ -1,1 +1,14 @@
-Content Coming Soon
+---
+- hosts: indypc
+  tasks:
+    - name: Installs nginx web server
+      apt: pkg=nginx state=installed update_cache=true
+      notify:
+        - start nginx
+
+    - name: Upload default index.html for host
+      copy: src=static_files/index.html dest=/usr/share/nginx/www/ mode=0644
+
+  handlers:
+    - name: start nginx
+      service: name=nginx state=started
